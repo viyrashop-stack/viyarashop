@@ -1,12 +1,14 @@
-const BASE = import.meta.env.VITE_API_URL;
+const API_BASE = import.meta.env.VITE_API_URL || `${window.location.origin}/api`;
 
-if (!BASE) {
-  console.warn('[Veyra] VITE_API_URL is not set. API requests will fail.');
+if (!import.meta.env.VITE_API_URL) {
+  console.warn('[Veyra] VITE_API_URL not set; falling back to same-origin /api');
 }
+
+export { API_BASE };
 
 export async function api(path, { method = 'GET', body } = {}) {
   const token = localStorage.getItem('token');
-  const res = await fetch(BASE + path, {
+  const res = await fetch(API_BASE + path, {
     method,
     headers: { 'Content-Type': 'application/json', ...(token && { Authorization: 'Bearer ' + token }) },
     body: body && JSON.stringify(body)

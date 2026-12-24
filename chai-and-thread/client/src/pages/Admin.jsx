@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { api, rs } from '../api.js';
+import { api, rs, API_BASE } from '../api.js';
 import { useSiteSettings } from '../context/SiteSettingsContext.jsx';
 
 const categories = ['Electronics', 'Mobiles', 'Fashion', 'Home', 'Beauty', 'Appliances', 'Sports', 'Grocery', 'Kitchen', 'Clothing', 'Bags'];
@@ -7,7 +7,7 @@ const statuses = ['All', 'Pending', 'Shipped', 'Delivered'];
 const blankProduct = { name: '', price: '', stock: '', category: 'Home', description: '', image: '', imagePublicId: '', emoji: '🎁', color: '#d7dcf5' };
 const blankBanner = { title: '', image: '', imagePublicId: '', link: '', order: '0', active: true };
 const dateLabel = (value) => new Intl.DateTimeFormat('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(value));
-const apiBase = import.meta.env.VITE_API_URL;
+const apiBase = API_BASE;
 
 export default function Admin() {
   const [tab, setTab] = useState('orders');
