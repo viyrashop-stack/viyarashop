@@ -15,8 +15,11 @@ exports.protect = async (req, res, next) => {
   }
 };
 
-// Only lets admins through (use after protect)
+// Only lets the configured admin email through (use after protect)
 exports.adminOnly = (req, res, next) => {
-  if (req.user && req.user.role === 'admin') return next();
+  const adminEmail = (process.env.ADMIN_EMAIL || '').toLowerCase();
+  const isAdmin = req.user && req.user.role === 'admin';
+  const matchesAdminEmail = !adminEmail || req.user.email.toLowerCase() === adminEmail;
+  if (isAdmin && matchesAdminEmail) return next();
   res.status(403).json({ message: 'Admins only' });
 };

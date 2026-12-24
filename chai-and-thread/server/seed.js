@@ -5,6 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const User = require('./models/User');
 const Product = require('./models/Product');
+const Banner = require('./models/Banner');
 
 const products = [
   { name: 'Hand-block Tote', category: 'Fashion', price: 649, stock: 14, emoji: '👜', color: '#f6d28b', description: 'Printed cotton tote for everyday use.' },
@@ -46,8 +47,10 @@ async function getUri() {
   await mongoose.connect(uri);
   await Product.deleteMany();
   await Product.insertMany(products);
-  if (!(await User.findOne({ email: 'admin@shop.com' })))
-    await User.create({ name: 'Shop Owner', email: 'admin@shop.com', password: await bcrypt.hash('admin123', 10), role: 'admin' });
+  if (!(await User.findOne({ email: (process.env.ADMIN_EMAIL || 'admin@shop.com').toLowerCase() })))
+    await User.create({ name: 'Shop Owner', email: (process.env.ADMIN_EMAIL || 'admin@shop.com').toLowerCase(), password: await bcrypt.hash('admin123', 10), role: 'admin' });
+  if ((await Banner.countDocuments()) === 0)
+    await Banner.create({ title: 'Welcome to Veyra', image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1440&q=78', order: 0, active: true });
   console.log('Seeded marketplace products + admin@shop.com / admin123');
   process.exit();
 })();

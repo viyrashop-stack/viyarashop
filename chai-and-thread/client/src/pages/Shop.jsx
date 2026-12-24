@@ -37,6 +37,7 @@ export default function Shop() {
   const [sort, setSort] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [banners, setBanners] = useState([]);
 
   const heroSlides = [
     { kicker: 'YEAR END SALE / VEYRA', title: <>Sale Upto<br /><em>40% off</em></>, text: 'Thoughtful tech, everyday essentials and small upgrades at a better price for a limited time.', offer: '40% OFF', note: 'selected picks', image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1440&q=78' },
@@ -46,7 +47,13 @@ export default function Shop() {
 
   useEffect(() => { const timer = setInterval(() => setHeroSlide((current) => (current + 1) % heroSlides.length), 6000); return () => clearInterval(timer); }, []);
 
-  useEffect(() => { setSearch(urlSearch); }, [urlSearch]);
+useEffect(() => {
+    api('/banners').then(setBanners).catch(() => setBanners([]));
+  }, []);
+
+  useEffect(() => {
+    setSearch(urlSearch);
+  }, [urlSearch]);
   useEffect(() => { setCategory(urlCategory); }, [urlCategory]);
 
   useEffect(() => {
@@ -98,6 +105,13 @@ export default function Shop() {
         </div>
         <div className="hero-slider-controls"><button onClick={() => setHeroSlide((heroSlide - 1 + heroSlides.length) % heroSlides.length)} aria-label="Previous campaign">←</button>{heroSlides.map((slide, index) => <button key={slide.kicker} className={index === heroSlide ? 'active' : ''} onClick={() => setHeroSlide(index)} aria-label={`Show campaign ${index + 1}`} />)}<button onClick={() => setHeroSlide((heroSlide + 1) % heroSlides.length)} aria-label="Next campaign">→</button></div>
       </section>
+
+      {banners.length > 0 && <section className="admin-banner-strip" aria-label="Homepage banners">
+        {banners.map((banner) => <a key={banner._id} href={banner.link || '#'} className="admin-banner-strip-item">
+          <img src={banner.image} alt={banner.title} loading="lazy" />
+          <span>{banner.title}</span>
+        </a>)}
+      </section>}
 
       <FlagshipProductGrid />
 

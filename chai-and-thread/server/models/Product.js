@@ -7,6 +7,7 @@ module.exports = mongoose.model('Product', new mongoose.Schema({
   stock: { type: Number, required: true, min: 0 },
   emoji: { type: String, default: '🎁' },
   image: { type: String, default: '' },
+  imagePublicId: { type: String, default: '' },
   color: { type: String, default: '#d7dcf5' },
   brand: { type: String, default: '' },
   originalPrice: { type: Number, min: 1 },

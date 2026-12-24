@@ -19,6 +19,8 @@ app.get('/api/health', (req, res) => res.json({ status: 'ok', service: 'Veyra AP
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/products', require('./routes/products'));
 app.use('/api/orders', require('./routes/orders'));
+app.use('/api/banners', require('./routes/banners'));
+app.use('/api/uploads', require('./routes/uploads'));
 
 // 404 + central error handler
 app.use((req, res) => res.status(404).json({ message: 'Route not found' }));

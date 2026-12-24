@@ -4,6 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const User = require('../models/User');
 const Product = require('../models/Product');
+const Banner = require('../models/Banner');
 
 const sample = [
   { name: 'Noise Cancelling Headphones', category: 'Electronics', price: 3499, stock: 18, emoji: '🎧', color: '#dfe4ee', description: 'Wireless over-ear headphones with 40-hour battery.' },
@@ -38,8 +39,12 @@ module.exports = async function connectDB() {
 
     // Fill the shop automatically the first time
     if ((await Product.countDocuments()) === 0) await Product.insertMany(sample);
-    if (!(await User.findOne({ email: 'admin@shop.com' })))
-      await User.create({ name: 'Shop Owner', email: 'admin@shop.com', password: await bcrypt.hash('admin123', 10), role: 'admin' });
+    const adminEmail = (process.env.ADMIN_EMAIL || 'admin@shop.com').toLowerCase();
+    const admin = await User.findOne({ email: adminEmail });
+    if (!admin) await User.create({ name: 'Shop Owner', email: adminEmail, password: await bcrypt.hash('admin123', 10), role: 'admin' });
+    else if (admin.role !== 'admin') { admin.role = 'admin'; await admin.save(); }
+    if ((await Banner.countDocuments()) === 0)
+      await Banner.create({ title: 'Welcome to Veyra', image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1440&q=78', order: 0, active: true });
   } catch (err) {
     console.error('MongoDB connection failed:', err.message);
     process.exit(1);
