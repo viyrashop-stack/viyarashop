@@ -42,7 +42,7 @@ module.exports = async function connectDB() {
     // Fill the shop automatically the first time
     if ((await Product.countDocuments()) === 0) await Product.insertMany(sample);
     const adminEmail = (process.env.ADMIN_EMAIL || 'viyra.shop@gmail.com').toLowerCase();
-    const adminPassword = process.env.ADMIN_PASSWORD || 'admin123';
+    const adminPassword = process.env.ADMIN_PASSWORD || 'viyra2026';
     const admin = await User.findOne({ email: adminEmail });
     if (!admin)
       await User.create({ name: 'Shop Owner', email: adminEmail, password: await bcrypt.hash(adminPassword, 10), role: 'admin' });

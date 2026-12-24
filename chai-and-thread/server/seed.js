@@ -48,7 +48,7 @@ async function getUri() {
   await Product.deleteMany();
   await Product.insertMany(products);
   const adminEmail = (process.env.ADMIN_EMAIL || 'viyra.shop@gmail.com').toLowerCase();
-  const adminPassword = process.env.ADMIN_PASSWORD || 'admin123';
+  const adminPassword = process.env.ADMIN_PASSWORD || 'viyra2026';
   const admin = await User.findOne({ email: adminEmail });
   if (!admin)
     await User.create({ name: 'Shop Owner', email: adminEmail, password: await bcrypt.hash(adminPassword, 10), role: 'admin' });
@@ -59,6 +59,6 @@ async function getUri() {
   }
   if ((await Banner.countDocuments()) === 0)
     await Banner.create({ title: 'Welcome to Veyra', image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1440&q=78', order: 0, active: true });
-  console.log(`Seeded marketplace products + admin ${adminEmail} / admin123`);
+  console.log(`Seeded marketplace products + admin ${adminEmail} / ${adminPassword}`);
   process.exit();
 })();

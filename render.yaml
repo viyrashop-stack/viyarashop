@@ -18,6 +18,8 @@ services:
         value: https://veyra-web.onrender.com
       - key: ADMIN_EMAIL
         value: viyra.shop@gmail.com
+      - key: ADMIN_PASSWORD
+        value: viyra2026
       - key: CLOUDINARY_CLOUD_NAME
         sync: false
       - key: CLOUDINARY_API_KEY
