@@ -1,8 +1,7 @@
-const DEFAULT_API_URL = 'https://veyra-api.onrender.com/api';
-const API_BASE = import.meta.env.VITE_API_URL || DEFAULT_API_URL;
+const API_BASE = import.meta.env.VITE_API_URL || '/api';
 
 if (!import.meta.env.VITE_API_URL) {
-  console.warn('[Veyra] VITE_API_URL not set; using', DEFAULT_API_URL);
+  console.warn('[Veyra] VITE_API_URL not set; using same-origin /api');
 }
 
 export { API_BASE };

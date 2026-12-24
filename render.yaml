@@ -1,9 +1,9 @@
 services:
   - type: web
-    name: veyra-api
+    name: veyra-app
     runtime: node
     rootDir: chai-and-thread/server
-    buildCommand: npm install
+    buildCommand: npm install && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
@@ -13,8 +13,6 @@ services:
         sync: false
       - key: JWT_SECRET
         generateValue: true
-      - key: CLIENT_URL
-        value: https://veyra-web.onrender.com
       - key: ADMIN_EMAIL
         value: viyra.shop@gmail.com
       - key: ADMIN_PASSWORD
@@ -25,23 +23,5 @@ services:
         sync: false
       - key: CLOUDINARY_API_SECRET
         sync: false
-
-  - type: web
-    name: veyra-web
-    runtime: static
-    rootDir: .
-    buildCommand: node build-frontend.js
-    staticPublishPath: dist
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
-    headers:
-      - path: /assets/*
-        name: Cache-Control
-        value: "public, max-age=31536000, immutable"
-    envVars:
-      - key: NODE_VERSION
-        value: 20.20.0
       - key: VITE_API_URL
-        value: https://veyra-api.onrender.com/api
+        value: /api
