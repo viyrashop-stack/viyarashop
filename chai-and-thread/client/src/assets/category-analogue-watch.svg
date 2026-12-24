@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none">
+  <defs>
+    <linearGradient id="watch-metal" x1="78" y1="54" x2="162" y2="184" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7E7C4"/>
+      <stop offset=".48" stop-color="#C9A86A"/>
+      <stop offset="1" stop-color="#8D6500"/>
+    </linearGradient>
+    <linearGradient id="watch-face" x1="86" y1="72" x2="153" y2="158" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#303033"/>
+      <stop offset="1" stop-color="#121212"/>
+    </linearGradient>
+  </defs>
+  <path d="M96 22h48l8 44H88l8-44Z" fill="#121212" stroke="#C9A86A" stroke-width="4"/>
+  <path d="M88 174h64l-8 44H96l-8-44Z" fill="#121212" stroke="#C9A86A" stroke-width="4"/>
+  <rect x="76" y="52" width="88" height="138" rx="28" fill="url(#watch-metal)" stroke="#121212" stroke-width="5"/>
+  <rect x="86" y="64" width="68" height="114" rx="22" fill="url(#watch-face)" stroke="#F7E7C4" stroke-width="3"/>
+  <circle cx="120" cy="121" r="31" fill="#F7E7C4" stroke="#F5B301" stroke-width="3"/>
+  <circle cx="120" cy="121" r="4" fill="#121212"/>
+  <path d="M120 121V99M120 121l16 10" stroke="#121212" stroke-width="4" stroke-linecap="round"/>
+  <path d="M110 84h20" stroke="#F5B301" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="120" cy="121" r="24" stroke="#C9A86A" stroke-width="2" opacity=".8"/>
+</svg>

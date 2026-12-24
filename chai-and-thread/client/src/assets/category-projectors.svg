@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none">
+  <defs>
+    <linearGradient id="projector-body" x1="64" y1="76" x2="173" y2="166" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7E7C4"/>
+      <stop offset=".5" stop-color="#C9A86A"/>
+      <stop offset="1" stop-color="#8D6500"/>
+    </linearGradient>
+  </defs>
+  <path d="M55 106 148 73c14-5 27 3 32 18l14 42c5 15-3 28-17 33l-93 33c-14 5-28-3-33-18l-14-42c-5-15 3-28 18-33Z" fill="url(#projector-body)" stroke="#121212" stroke-width="5" stroke-linejoin="round"/>
+  <path d="m145 85 19-7c9-3 18 2 21 11l5 16-35 12-10-32Z" fill="#121212" stroke="#F5B301" stroke-width="4"/>
+  <ellipse cx="157" cy="94" rx="12" ry="15" fill="#F7E7C4" stroke="#F5B301" stroke-width="4" transform="rotate(-20 157 94)"/>
+  <ellipse cx="157" cy="94" rx="5" ry="8" fill="#121212" transform="rotate(-20 157 94)"/>
+  <path d="M67 127 91 119M73 147l27-9M104 178l31-11" stroke="#F7E7C4" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="68" cy="164" r="7" fill="#121212" stroke="#F5B301" stroke-width="3"/>
+  <path d="m68 164 3 10M177 143l7 16" stroke="#121212" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none">
+  <defs>
+    <linearGradient id="smartwatch-strap" x1="86" y1="20" x2="154" y2="220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#121212"/>
+      <stop offset=".5" stop-color="#3A3A3C"/>
+      <stop offset="1" stop-color="#121212"/>
+    </linearGradient>
+    <linearGradient id="smartwatch-screen" x1="88" y1="76" x2="153" y2="166" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#374151"/>
+      <stop offset="1" stop-color="#121212"/>
+    </linearGradient>
+  </defs>
+  <rect x="91" y="18" width="58" height="72" rx="26" fill="url(#smartwatch-strap)" stroke="#C9A86A" stroke-width="4"/>
+  <rect x="91" y="150" width="58" height="72" rx="26" fill="url(#smartwatch-strap)" stroke="#C9A86A" stroke-width="4"/>
+  <rect x="72" y="62" width="96" height="120" rx="30" fill="#121212" stroke="#F5B301" stroke-width="5"/>
+  <rect x="84" y="75" width="72" height="94" rx="20" fill="url(#smartwatch-screen)" stroke="#F7E7C4" stroke-width="3"/>
+  <circle cx="120" cy="112" r="17" stroke="#F5B301" stroke-width="4"/>
+  <path d="M120 101v12l8 6M101 145h38" stroke="#F7E7C4" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="120" cy="145" r="4" fill="#F5B301"/>
+</svg>

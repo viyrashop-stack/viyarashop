@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none">
+  <defs>
+    <linearGradient id="gimbal-handle" x1="112" y1="112" x2="150" y2="220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3A3A3C"/>
+      <stop offset="1" stop-color="#121212"/>
+    </linearGradient>
+  </defs>
+  <path d="M112 106h38v95c0 14-9 25-22 25s-22-11-22-25v-78c0-9 2-15 6-17Z" fill="url(#gimbal-handle)" stroke="#121212" stroke-width="5"/>
+  <path d="M104 184h54M110 201h42" stroke="#C9A86A" stroke-width="4" stroke-linecap="round"/>
+  <path d="M118 35c-2 15 2 26 14 36l18 15c9 7 12 21 7 31l-8 15" stroke="#121212" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M118 35c-2 15 2 26 14 36l18 15c9 7 12 21 7 31l-8 15" stroke="#C9A86A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="83" y="19" width="57" height="55" rx="10" fill="#121212" stroke="#F5B301" stroke-width="5" transform="rotate(-12 83 19)"/>
+  <rect x="94" y="29" width="35" height="27" rx="4" fill="#F7E7C4" transform="rotate(-12 94 29)"/>
+  <circle cx="111" cy="44" r="7" fill="#121212" transform="rotate(-12 111 44)"/>
+  <path d="M153 111c10 4 17 12 20 22M153 111c-9 4-16 12-19 22" stroke="#F5B301" stroke-width="4" stroke-linecap="round"/>
+</svg>

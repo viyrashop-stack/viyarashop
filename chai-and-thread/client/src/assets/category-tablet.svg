@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none">
+  <defs>
+    <linearGradient id="tablet-shell" x1="60" y1="42" x2="178" y2="205" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7E7C4"/>
+      <stop offset=".55" stop-color="#C9A86A"/>
+      <stop offset="1" stop-color="#8D6500"/>
+    </linearGradient>
+    <linearGradient id="tablet-screen" x1="85" y1="62" x2="160" y2="180" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#475569"/>
+      <stop offset="1" stop-color="#121212"/>
+    </linearGradient>
+  </defs>
+  <rect x="48" y="24" width="144" height="192" rx="18" fill="url(#tablet-shell)" stroke="#121212" stroke-width="5" transform="rotate(-4 48 24)"/>
+  <rect x="61" y="40" width="118" height="160" rx="9" fill="#121212" transform="rotate(-4 61 40)"/>
+  <rect x="68" y="48" width="104" height="144" rx="5" fill="url(#tablet-screen)" transform="rotate(-4 68 48)"/>
+  <path d="M88 70c26-15 50-8 70 4" stroke="#F7E7C4" stroke-width="5" stroke-linecap="round" opacity=".8" transform="rotate(-4 88 70)"/>
+  <path d="M91 150c20-25 45-25 67-6" stroke="#F5B301" stroke-width="6" stroke-linecap="round" transform="rotate(-4 91 150)"/>
+  <circle cx="120" cy="205" r="5" fill="#121212"/>
+</svg>

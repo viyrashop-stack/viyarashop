@@ -1,0 +1,120 @@
+/*
+ * Veyra — Obsidian & Champagne theme
+ * Standalone tokens and reusable luxury UI primitives.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap');
+
+:root {
+  --bg-dark: #0F0F11;
+  --bg-light: #F6F3EC;
+  --surface-card: #FFFFFF;
+  --accent-gold: #C9A86A;
+  --text-on-dark: #FFFFFF;
+  --text-on-light: #18181B;
+  --text-muted: #71717A;
+  --gold-soft: rgba(201, 168, 106, 0.18);
+  --dark-soft: rgba(15, 15, 17, 0.72);
+  --shadow-warm: 0 10px 30px rgba(0, 0, 0, 0.05);
+  --radius-card: 18px;
+  --radius-pill: 999px;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--text-on-light);
+  background: var(--bg-light);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+button { font: inherit; }
+
+.theme-shell { min-height: 100vh; overflow: hidden; background: var(--bg-light); }
+.theme-container { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--accent-gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.display-title {
+  margin: 0;
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(32px, 6vw, 76px);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 0.96;
+}
+.price-tag { font-size: 20px; font-weight: 700; letter-spacing: -0.04em; }
+
+.app-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+  padding: 16px 24px;
+  color: var(--text-on-dark);
+  background: var(--bg-dark);
+  border-block: 1px solid rgba(201, 168, 106, 0.45);
+}
+.brand-mark { color: inherit; font-family: 'Syne', sans-serif; font-size: 23px; font-weight: 700; letter-spacing: -0.06em; }
+.app-links { display: flex; gap: 24px; color: rgba(255,255,255,.68); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; }
+.icon-button, .slider-control {
+  display: inline-grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  color: var(--text-on-dark);
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(201,168,106,.52);
+  border-radius: 50%;
+}
+.notification-badge { position: relative; }
+.notification-badge::after {
+  content: '2'; position: absolute; top: -5px; right: -5px; display: grid; width: 18px; height: 18px;
+  place-items: center; color: var(--bg-dark); background: var(--accent-gold); border: 2px solid var(--bg-dark);
+  border-radius: 50%; font-size: 9px; font-weight: 700;
+}
+
+.hero-frame {
+  position: relative; isolation: isolate; min-height: 370px; margin: 28px 0;
+  padding: clamp(30px, 7vw, 76px); overflow: hidden; color: var(--text-on-dark);
+  background: linear-gradient(120deg, #0F0F11 20%, #27221A 100%);
+  border: 1px solid rgba(201,168,106,.45); border-radius: 24px;
+}
+.hero-frame::before {
+  content: 'VEYRA'; position: absolute; z-index: -1; right: -10px; bottom: -30px; color: rgba(255,255,255,.035);
+  font-family: 'Syne', sans-serif; font-size: clamp(110px, 24vw, 300px); font-weight: 800; letter-spacing: -.1em; line-height: .8;
+}
+.hero-frame::after { content: ''; position: absolute; z-index: -1; top: -80px; right: 12%; width: 280px; height: 280px; background: rgba(201,168,106,.18); filter: blur(65px); border-radius: 50%; }
+.hero-copy { max-width: 570px; }
+.hero-copy p { max-width: 440px; margin: 22px 0 28px; color: rgba(255,255,255,.65); line-height: 1.7; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.slider-controls { position: absolute; right: 28px; bottom: 28px; display: flex; gap: 8px; }
+
+.ticker { overflow: hidden; color: var(--text-on-light); background: var(--bg-light); border-block: 1px solid rgba(15,15,17,.12); }
+.ticker-track { display: flex; width: max-content; padding: 13px 0; animation: ticker 24s linear infinite; }
+.ticker-item { padding: 0 28px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+.ticker-item::before { content: '✦'; margin-right: 28px; color: var(--accent-gold); }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+.theme-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 28px 0; }
+.swatch { min-height: 100px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 14px; box-shadow: var(--shadow-warm); }
+.swatch span { font-size: 12px; font-weight: 700; }
+.swatch small { opacity: .7; font-size: 11px; }
+.luxury-card { padding: 22px; background: var(--surface-card); border: 1px solid rgba(15,15,17,.08); border-radius: var(--radius-card); box-shadow: var(--shadow-warm); transition: transform .25s ease, box-shadow .25s ease; }
+.luxury-card:hover { transform: translateY(-5px); box-shadow: 0 18px 38px rgba(0,0,0,.10); }
+.product-art { display: grid; min-height: 150px; place-items: center; margin: -22px -22px 18px; color: rgba(255,255,255,.55); background: linear-gradient(135deg, #26231F, #716143); border-radius: 18px 18px 0 0; font-family: 'Syne', sans-serif; font-size: 36px; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 18px; border: 1px solid var(--accent-gold); border-radius: var(--radius-pill); cursor: pointer; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+.button-gold { color: var(--bg-dark); background: var(--accent-gold); }
+.button-dark { color: var(--text-on-dark); background: var(--bg-dark); }
+.button-ghost { color: var(--text-on-dark); background: transparent; }
+.bottom-bar { margin-top: 42px; color: var(--text-on-dark); background: var(--bg-dark); border-top: 1px solid rgba(201,168,106,.45); }
+
+@media (max-width: 700px) {
+  .theme-container { width: min(100% - 24px, 560px); }
+  .app-links { display: none; }
+  .theme-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-frame { min-height: 440px; padding: 32px 24px; }
+}

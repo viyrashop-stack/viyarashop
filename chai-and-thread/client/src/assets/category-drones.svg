@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none">
+  <defs>
+    <linearGradient id="drone-shell" x1="76" y1="82" x2="164" y2="168" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7E7C4"/>
+      <stop offset="1" stop-color="#C9A86A"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#121212" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M102 109 58 66M138 109l44-43M102 139l-44 43M138 139l44 43" stroke-width="9"/>
+    <ellipse cx="50" cy="57" rx="29" ry="9" stroke="#C9A86A" stroke-width="4" transform="rotate(25 50 57)"/>
+    <ellipse cx="190" cy="57" rx="29" ry="9" stroke="#C9A86A" stroke-width="4" transform="rotate(-25 190 57)"/>
+    <ellipse cx="50" cy="183" rx="29" ry="9" stroke="#C9A86A" stroke-width="4" transform="rotate(-25 50 183)"/>
+    <ellipse cx="190" cy="183" rx="29" ry="9" stroke="#C9A86A" stroke-width="4" transform="rotate(25 190 183)"/>
+    <rect x="80" y="86" width="80" height="78" rx="28" fill="url(#drone-shell)" stroke-width="5"/>
+    <path d="m107 131 13-22 13 22-13 13-13-13Z" fill="#121212" stroke="#F5B301" stroke-width="3"/>
+    <circle cx="120" cy="119" r="5" fill="#F5B301" stroke="none"/>
+    <path d="M91 103h-8M149 103h8M91 147h-8M149 147h8" stroke="#F7E7C4" stroke-width="4"/>
+  </g>
+</svg>
