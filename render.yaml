@@ -7,6 +7,9 @@ services:
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
+      - key: NODE_VERSION
+        value: 20.20.0
+    envVars:
       - key: MONGO_URI
         sync: false
       - key: JWT_SECRET
@@ -37,5 +40,7 @@ services:
         name: Cache-Control
         value: "public, max-age=31536000, immutable"
     envVars:
+      - key: NODE_VERSION
+        value: 20.20.0
       - key: VITE_API_URL
         value: https://veyra-api.onrender.com/api
