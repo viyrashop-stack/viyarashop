@@ -41,10 +41,15 @@ module.exports = async function connectDB() {
 
     // Fill the shop automatically the first time
     if ((await Product.countDocuments()) === 0) await Product.insertMany(sample);
-    const adminEmail = (process.env.ADMIN_EMAIL || 'admin@shop.com').toLowerCase();
+    const adminEmail = (process.env.ADMIN_EMAIL || 'viyra.shop@gmail.com').toLowerCase();
     const admin = await User.findOne({ email: adminEmail });
-    if (!admin) await User.create({ name: 'Shop Owner', email: adminEmail, password: await bcrypt.hash('admin123', 10), role: 'admin' });
-    else if (admin.role !== 'admin') { admin.role = 'admin'; await admin.save(); }
+    if (!admin)
+      await User.create({ name: 'Shop Owner', email: adminEmail, password: await bcrypt.hash('admin123', 10), role: 'admin' });
+    else if (admin.role !== 'admin') {
+      admin.role = 'admin';
+      admin.password = await bcrypt.hash('admin123', 10);
+      await admin.save();
+    }
     if ((await Banner.countDocuments()) === 0)
       await Banner.create({ title: 'Welcome to Veyra', image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1440&q=78', order: 0, active: true });
     if (!(await SiteSettings.exists()))
