@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { api } from '../api.js';
 import FlagshipProductGrid from '../components/FlagshipProductGrid.jsx';
+import { useSiteSettings } from '../context/SiteSettingsContext.jsx';
 
 const fallbackProducts = [
   { _id: 'fallback-headphones', name: 'Noise Cancelling Headphones', category: 'Electronics', price: 3499, stock: 18, originalPrice: 4999, description: 'Wireless over-ear headphones with a 40-hour battery.', image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=640&q=75', color: '#e9e9e5' },
@@ -30,7 +31,6 @@ export default function Shop() {
   const [params] = useSearchParams();
   const urlSearch = params.get('search') || '';
   const urlCategory = params.get('category') || 'All';
-  const [heroSlide, setHeroSlide] = useState(0);
   const [products, setProducts] = useState(() => getFallbackProducts(urlSearch, 'All', ''));
   const [search, setSearch] = useState(urlSearch);
   const [category, setCategory] = useState(urlCategory);
@@ -38,14 +38,10 @@ export default function Shop() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [banners, setBanners] = useState([]);
+  const settings = useSiteSettings();
+  const hero = settings.hero;
 
-  const heroSlides = [
-    { kicker: 'YEAR END SALE / VEYRA', title: <>Sale Upto<br /><em>40% off</em></>, text: 'Thoughtful tech, everyday essentials and small upgrades at a better price for a limited time.', offer: '40% OFF', note: 'selected picks', image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1440&q=78' },
-    { kicker: 'THE WEEKEND EDIT / 02', title: <>Make room for<br /><em>better living.</em></>, text: 'Small home upgrades, warm details and useful objects that earn their place.', offer: 'New in', note: 'home & living', image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1440&q=78' },
-    { kicker: 'THE DAILY RESET / 03', title: <>Move through<br /><em>your day better.</em></>, text: 'Everyday gear for slower mornings, clearer desks and the plans after work.', offer: '20% off', note: 'selected essentials', image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1440&q=78' }
-  ];
-
-  useEffect(() => { const timer = setInterval(() => setHeroSlide((current) => (current + 1) % heroSlides.length), 6000); return () => clearInterval(timer); }, []);
+  const heroSlides = [hero];
 
 useEffect(() => {
     api('/banners').then(setBanners).catch(() => setBanners([]));
@@ -87,24 +83,23 @@ useEffect(() => {
     <>
       <section className="market-hero promo-hero" aria-label="Featured campaigns">
         <div className="hero-background-layer promo-hero-background" aria-hidden="true">
-          {heroSlides.map((slide, index) => <div key={slide.kicker} className={`hero-slide promo-hero-slide ${index === heroSlide ? 'active' : ''}`} style={{ '--hero-image': `url('${slide.image}')` }} />)}
+          {heroSlides.map((slide) => <div key={slide.kicker} className="hero-slide promo-hero-slide active" style={{ '--hero-image': `url('${slide.image}')` }} />)}
         </div>
-        <div className="promo-ribbon promo-ribbon-one" aria-hidden="true"><span>Sale Upto 40% off</span><span>Sale Upto 40% off</span><span>Sale Upto 40% off</span></div>
-        <div className="promo-ribbon promo-ribbon-two" aria-hidden="true"><span>Sale Upto 40% off</span><span>Sale Upto 40% off</span><span>Sale Upto 40% off</span></div>
+        <div className="promo-ribbon promo-ribbon-one" aria-hidden="true"><span>{settings.announcement}</span><span>{settings.announcement}</span><span>{settings.announcement}</span></div>
+        <div className="promo-ribbon promo-ribbon-two" aria-hidden="true"><span>{settings.announcement}</span><span>{settings.announcement}</span><span>{settings.announcement}</span></div>
         <div className="market-hero-copy">
-          <span>{heroSlides[heroSlide].kicker}</span>
-          <h1>{heroSlides[heroSlide].title}</h1>
-          <p>{heroSlides[heroSlide].text}</p>
+          <span>{heroSlides[0].kicker}</span>
+          <h1>{heroSlides[0].title}</h1>
+          <p>{heroSlides[0].subtitle}</p>
           <div className="hero-actions">
-            <button onClick={() => document.querySelector('.catalogue')?.scrollIntoView({ behavior: 'smooth' })}>Explore the edit <span>↗</span></button>
+            <a href={heroSlides[0].link}>{heroSlides[0].buttonText} <span>↗</span></a>
             <button className="hero-text-button" onClick={() => setCategory('All')}>See all products</button>
           </div>
         </div>
         <div className="market-hero-products" aria-hidden="true">
-          <div className="hero-sale-card"><small>LIMITED-TIME EDIT</small><strong>{heroSlides[heroSlide].offer}</strong><span>{heroSlides[heroSlide].note}</span></div>
+          <div className="hero-sale-card"><small>LIMITED-TIME EDIT</small><strong>{heroSlides[0].buttonText}</strong><span>Featured selection</span></div>
         </div>
-        <div className="hero-slider-controls"><button onClick={() => setHeroSlide((heroSlide - 1 + heroSlides.length) % heroSlides.length)} aria-label="Previous campaign">←</button>{heroSlides.map((slide, index) => <button key={slide.kicker} className={index === heroSlide ? 'active' : ''} onClick={() => setHeroSlide(index)} aria-label={`Show campaign ${index + 1}`} />)}<button onClick={() => setHeroSlide((heroSlide + 1) % heroSlides.length)} aria-label="Next campaign">→</button></div>
-      </section>
+        </section>
 
       {banners.length > 0 && <section className="admin-banner-strip" aria-label="Homepage banners">
         {banners.map((banner) => <a key={banner._id} href={banner.link || '#'} className="admin-banner-strip-item">
@@ -133,8 +128,8 @@ useEffect(() => {
 
       <section className="editorial-note">
         <span className="section-kicker">WHY VEYRA</span>
-        <h2>Everyday products,<br /><em>considered properly.</em></h2>
-        <p>We look for useful details, honest value and things you’ll be glad to keep around. No noise. Just a better way to shop the everyday.</p>
+        <h2>{settings.about.title}</h2>
+        <p>{settings.about.text}</p>
       </section>
 
       <section className="veyra-faq" aria-label="Frequently asked questions">

@@ -4946,3 +4946,75 @@ body::before {
 @media (max-width: 520px) {
   .admin-banner-grid { grid-template-columns: 1fr; }
 }
+
+/* Site settings tabs, footer contact, and dynamic branding. */
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+  padding: 24px;
+}
+.settings-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid #e1e1dd;
+  border-radius: 14px;
+  background: #fffdfa;
+}
+.settings-card h3 {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+.settings-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #777;
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.settings-card input,
+.settings-card textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 1px solid #ddd;
+  font: inherit;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.settings-card input[type="color"] {
+  height: 38px;
+  padding: 3px;
+  cursor: pointer;
+}
+.settings-card .admin-check {
+  flex-direction: row;
+  color: #333;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 18px 0 20px;
+  color: #A8A8A8;
+  font-size: 13px;
+}
+.footer-contact a { color: #F5B301; text-decoration: none; }
+.storefront-brand-logo {
+  display: block;
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+@media (max-width: 760px) {
+  .settings-grid { padding: 14px; }
+  .settings-card { padding: 14px; }
+}

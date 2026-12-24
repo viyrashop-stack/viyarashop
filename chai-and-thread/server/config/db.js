@@ -5,6 +5,8 @@ const path = require('path');
 const User = require('../models/User');
 const Product = require('../models/Product');
 const Banner = require('../models/Banner');
+const SiteSettings = require('../models/SiteSettings');
+const siteDefaults = require('./siteDefaults');
 
 const sample = [
   { name: 'Noise Cancelling Headphones', category: 'Electronics', price: 3499, stock: 18, emoji: '🎧', color: '#dfe4ee', description: 'Wireless over-ear headphones with 40-hour battery.' },
@@ -45,6 +47,8 @@ module.exports = async function connectDB() {
     else if (admin.role !== 'admin') { admin.role = 'admin'; await admin.save(); }
     if ((await Banner.countDocuments()) === 0)
       await Banner.create({ title: 'Welcome to Veyra', image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1440&q=78', order: 0, active: true });
+    if (!(await SiteSettings.exists()))
+      await SiteSettings.create(siteDefaults);
   } catch (err) {
     console.error('MongoDB connection failed:', err.message);
     process.exit(1);

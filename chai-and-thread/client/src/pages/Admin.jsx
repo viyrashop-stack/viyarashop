@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { api, rs } from '../api.js';
+import { useSiteSettings } from '../context/SiteSettingsContext.jsx';
 
 const categories = ['Electronics', 'Mobiles', 'Fashion', 'Home', 'Beauty', 'Appliances', 'Sports', 'Grocery', 'Kitchen', 'Clothing', 'Bags'];
 const statuses = ['All', 'Pending', 'Shipped', 'Delivered'];
@@ -23,13 +24,16 @@ export default function Admin() {
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [settingsForm, setSettingsForm] = useState(null);
+  const { refresh } = useSiteSettings();
 
   const load = async () => {
     try {
-      const [o, p, b] = await Promise.all([api('/orders'), api('/products'), api('/banners')]);
+      const [o, p, b, s] = await Promise.all([api('/orders'), api('/products'), api('/banners'), api('/api/site-settings')]);
       setOrders(o);
       setProducts(p);
       setBanners(b);
+      setSettingsForm(s);
       setSelectedOrder((current) => (current ? o.find((item) => item._id === current._id) || null : null));
     } catch (e) { setErr(e.message); }
   };
@@ -128,6 +132,32 @@ export default function Admin() {
     setErr('');
   };
 
+  const onSettingImage = async (event, field) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    try {
+      const data = await uploadImage(file);
+      if (field === 'heroImage') setSettingsForm((f) => ({ ...f, hero: { ...f.hero, image: data.url, imagePublicId: data.publicId } }));
+      else setSettingsForm((f) => ({ ...f, branding: { ...f.branding, [field]: data.url, [`${field}PublicId`]: data.publicId } }));
+      setErr('');
+    } catch (e) { setErr(e.message); } finally { setUploading(false); }
+  };
+
+  const setSectionField = (section, key) => (e) => setSettingsForm((f) => ({ ...f, [section]: { ...f[section], [key]: e.target.value } }));
+
+  const saveSettings = async (e) => {
+    e.preventDefault();
+    if (!settingsForm) return;
+    setBusy(true);
+    try {
+      await api('/api/site-settings', { method: 'PUT', body: settingsForm });
+      setErr('');
+      await refresh();
+      await load();
+    } catch (e) { setErr(e.message); } finally { setBusy(false); }
+  };
+
   const revenue = orders.reduce((total, order) => total + order.total, 0);
   const pending = orders.filter((o) => o.status === 'Pending').length;
   const shipped = orders.filter((o) => o.status === 'Shipped').length;
@@ -150,6 +180,7 @@ export default function Admin() {
         <button className={tab === 'orders' ? 'active' : ''} onClick={() => setTab('orders')}>Orders <b>{orders.length}</b></button>
         <button className={tab === 'products' ? 'active' : ''} onClick={() => setTab('products')}>Products <b>{products.length}</b></button>
         <button className={tab === 'banners' ? 'active' : ''} onClick={() => setTab('banners')}>Banners <b>{banners.length}</b></button>
+        <button className={tab === 'settings' ? 'active' : ''} onClick={() => setTab('settings')}>Site Settings</button>
       </div>
 
       {tab === 'orders' && <section className="admin-panel">
@@ -229,6 +260,57 @@ export default function Admin() {
           {bannerForm.image && <div className="admin-upload-preview"><img src={bannerForm.image} alt="Preview" /></div>}
           <button disabled={busy || uploading}>{editingBanner ? 'Save changes ↗' : 'Add banner ↗'}</button>
         </form>
+      </section>}
+
+      {tab === 'settings' && settingsForm && <section className="admin-panel">
+        <div className="admin-panel-head"><div><span className="section-kicker">SITE SETTINGS</span><h2>Customize the whole website</h2></div><button className="admin-refresh" onClick={saveSettings} disabled={busy || uploading}>{busy ? 'Saving…' : 'Save changes'}</button></div>
+        <div className="settings-grid">
+          <div className="settings-card">
+            <h3>Branding & logo</h3>
+            <label>Website name<input value={settingsForm.branding.name} onChange={setSectionField('branding', 'name')} /></label>
+            <label>Tagline<input value={settingsForm.branding.tagline} onChange={setSectionField('branding', 'tagline')} /></label>
+            <label>Logo image<input type="file" accept="image/*" disabled={uploading} onChange={(e) => onSettingImage(e, 'logo')} /></label>
+            {settingsForm.branding.logo && <div className="admin-upload-preview"><img src={settingsForm.branding.logo} alt="Logo preview" /></div>}
+            <label>Favicon URL<input value={settingsForm.branding.favicon} onChange={setSectionField('branding', 'favicon')} /></label>
+            <label>Favicon upload<input type="file" accept="image/*" disabled={uploading} onChange={(e) => onSettingImage(e, 'favicon')} /></label>
+          </div>
+          <div className="settings-card">
+            <h3>Hero & home page</h3>
+            <label>Kicker<input value={settingsForm.hero.kicker} onChange={setSectionField('hero', 'kicker')} /></label>
+            <label>Heading<input value={settingsForm.hero.title} onChange={setSectionField('hero', 'title')} /></label>
+            <label>Subheading<textarea rows={3} value={settingsForm.hero.subtitle} onChange={setSectionField('hero', 'subtitle')} /></label>
+            <label>Button text<input value={settingsForm.hero.buttonText} onChange={setSectionField('hero', 'buttonText')} /></label>
+            <label>Button link<input value={settingsForm.hero.link} onChange={setSectionField('hero', 'link')} /></label>
+            <label>Hero image URL<input value={settingsForm.hero.image} onChange={setSectionField('hero', 'image')} /></label>
+            <label>Hero image upload<input type="file" accept="image/*" disabled={uploading} onChange={(e) => onSettingImage(e, 'heroImage')} /></label>
+            {settingsForm.hero.image && <div className="admin-upload-preview"><img src={settingsForm.hero.image} alt="Hero preview" /></div>}
+          </div>
+          <div className="settings-card">
+            <h3>About</h3>
+            <label>Heading<input value={settingsForm.about.title} onChange={setSectionField('about', 'title')} /></label>
+            <label>About text<textarea rows={6} value={settingsForm.about.text} onChange={setSectionField('about', 'text')} /></label>
+          </div>
+          <div className="settings-card">
+            <h3>Footer & contact</h3>
+            <label>Phone<input value={settingsForm.footer.phone} onChange={setSectionField('footer', 'phone')} /></label>
+            <label>WhatsApp<input value={settingsForm.footer.whatsapp} onChange={setSectionField('footer', 'whatsapp')} /></label>
+            <label>Email<input value={settingsForm.footer.email} onChange={setSectionField('footer', 'email')} /></label>
+            <label>Address<input value={settingsForm.footer.address} onChange={setSectionField('footer', 'address')} /></label>
+            <label>Instagram URL<input value={settingsForm.footer.instagram} onChange={setSectionField('footer', 'instagram')} /></label>
+            <label>YouTube URL<input value={settingsForm.footer.youtube} onChange={setSectionField('footer', 'youtube')} /></label>
+            <label>X / Twitter URL<input value={settingsForm.footer.x} onChange={setSectionField('footer', 'x')} /></label>
+            <label>Copyright<input value={settingsForm.footer.copyright} onChange={setSectionField('footer', 'copyright')} /></label>
+          </div>
+          <div className="settings-card">
+            <h3>Announcement & colors</h3>
+            <label>Announcement text<input value={settingsForm.announcement} onChange={(e) => setSettingsForm({ ...settingsForm, announcement: e.target.value })} /></label>
+            <label className="admin-check"><input type="checkbox" checked={settingsForm.announcementActive} onChange={(e) => setSettingsForm({ ...settingsForm, announcementActive: e.target.checked })} /> Show announcement bar</label>
+            <label>Primary color<input type="color" value={settingsForm.colors.primary} onChange={(e) => setSettingsForm((f) => ({ ...f, colors: { ...f.colors, primary: e.target.value } }))} /></label>
+            <label>Accent color<input type="color" value={settingsForm.colors.accent} onChange={(e) => setSettingsForm((f) => ({ ...f, colors: { ...f.colors, accent: e.target.value } }))} /></label>
+            <label>Background color<input type="color" value={settingsForm.colors.background} onChange={(e) => setSettingsForm((f) => ({ ...f, colors: { ...f.colors, background: e.target.value } }))} /></label>
+            <label>Text color<input type="color" value={settingsForm.colors.text} onChange={(e) => setSettingsForm((f) => ({ ...f, colors: { ...f.colors, text: e.target.value } }))} /></label>
+          </div>
+        </div>
       </section>}
 
       {selectedOrder && <aside className="order-detail">

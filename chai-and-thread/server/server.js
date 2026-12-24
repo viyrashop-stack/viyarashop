@@ -21,6 +21,7 @@ app.use('/api/products', require('./routes/products'));
 app.use('/api/orders', require('./routes/orders'));
 app.use('/api/banners', require('./routes/banners'));
 app.use('/api/uploads', require('./routes/uploads'));
+app.use('/api/site-settings', require('./routes/siteSettings'));
 
 // 404 + central error handler
 app.use((req, res) => res.status(404).json({ message: 'Route not found' }));

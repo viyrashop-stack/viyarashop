@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext.jsx';
+import { useSiteSettings } from '../context/SiteSettingsContext.jsx';
 
 function ProfileIcon({ large = false }) {
   return (
@@ -51,13 +52,13 @@ export default function Navbar() {
   } = useApp();
 
   const nav = useNavigate();
+  const settings = useSiteSettings();
 
   return (
     <header className="veyra-header sticky-top">
       <div className="veyra-ticker storefront-ticker" aria-label="Store highlights">
         <div className="storefront-ticker-track">
-          <span>5% extra on prepaid orders</span><span aria-hidden="true">—</span><span>Free shipping across India</span><span aria-hidden="true">—</span><span>7-day easy returns</span><span aria-hidden="true">—</span>
-          <span>5% extra on prepaid orders</span><span aria-hidden="true">—</span><span>Free shipping across India</span><span aria-hidden="true">—</span><span>7-day easy returns</span>
+          {settings.announcementActive ? <><span>{settings.announcement}</span><span aria-hidden="true">—</span><span>{settings.announcement}</span><span aria-hidden="true">—</span></> : <><span>5% extra on prepaid orders</span><span aria-hidden="true">—</span><span>Free shipping across India</span><span aria-hidden="true">—</span><span>7-day easy returns</span><span aria-hidden="true">—</span></>}
         </div>
       </div>
       <div className="container veyra-nav storefront-nav">
@@ -69,11 +70,13 @@ export default function Navbar() {
           <Link to="/">Why Us?</Link>
           <Link to="/">Bestseller</Link>
         </nav>
-        <Link to="/" className="veyra-wordmark storefront-brand" aria-label="Veyra home">
+        <Link to="/" className="veyra-wordmark storefront-brand" aria-label={`${settings.branding.name} home`}>
           <span className="storefront-brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" width="32" height="32" fill="none" focusable="false"><rect x="1" y="1" width="30" height="30" rx="8" fill="currentColor" /><path d="M8 9.5 12.5 22h2.6l4.4-12.5h-2.8l-2.9 8.8-3-8.8H8Zm11.3 0v12.5H22V9.5h-2.7Z" fill="var(--bg-dark)" /></svg>
+            {settings.branding.logo
+              ? <img src={settings.branding.logo} alt={settings.branding.name} />
+              : <svg viewBox="0 0 32 32" width="32" height="32" fill="none" focusable="false"><rect x="1" y="1" width="30" height="30" rx="8" fill="currentColor" /><path d="M8 9.5 12.5 22h2.6l4.4-12.5h-2.8l-2.9 8.8-3-8.8H8Zm11.3 0v12.5H22V9.5h-2.7Z" fill="var(--bg-dark)" /></svg>}
           </span>
-          <span className="storefront-brand-copy"><span>EVERYDAY</span><strong>VEYRA</strong></span>
+          <span className="storefront-brand-copy"><span>{settings.branding.tagline}</span><strong>{settings.branding.name}</strong></span>
         </Link>
         <div className="veyra-actions storefront-actions">
           {user && <NavLink to="/orders">Orders</NavLink>}
@@ -162,9 +165,9 @@ export default function Navbar() {
           </form>
           <footer className="mobile-drawer-footer">
             <h2>Need help ?</h2>
-            <p>Address: [Your Address]</p>
-            <p>Email: [Your Email]</p>
-            <p>Phone: [Your Phone Number]</p>
+            <p>Address: {settings.footer.address}</p>
+            <p>Email: {settings.footer.email}</p>
+            <p>Phone: {settings.footer.phone}</p>
           </footer>
         </aside>
         <aside className="legacy-mobile-menu-panel" aria-hidden="true">
@@ -197,8 +200,8 @@ export default function Navbar() {
               <button onClick={() => setSupportTopic('Product help — send the product name or code and our team will assist.')}>Product assistance</button>
             </div>
             <div className="support-contact">
-              <span><small>Email</small><a href="mailto:care@veyra.com">care@veyra.com</a></span>
-              <span><small>Phone</small><a href="tel:+911800123456">1800 123 456</a></span>
+              <span><small>Email</small><a href={`mailto:${settings.footer.email}`}>{settings.footer.email}</a></span>
+              <span><small>Phone</small><a href={`tel:${settings.footer.phone.replace(/\s/g, '')}`}>{settings.footer.phone}</a></span>
             </div>
           </aside>
         </>
