@@ -48,12 +48,13 @@ async function getUri() {
   await Product.deleteMany();
   await Product.insertMany(products);
   const adminEmail = (process.env.ADMIN_EMAIL || 'viyra.shop@gmail.com').toLowerCase();
+  const adminPassword = process.env.ADMIN_PASSWORD || 'admin123';
   const admin = await User.findOne({ email: adminEmail });
   if (!admin)
-    await User.create({ name: 'Shop Owner', email: adminEmail, password: await bcrypt.hash('admin123', 10), role: 'admin' });
-  else if (admin.role !== 'admin') {
+    await User.create({ name: 'Shop Owner', email: adminEmail, password: await bcrypt.hash(adminPassword, 10), role: 'admin' });
+  else {
     admin.role = 'admin';
-    admin.password = await bcrypt.hash('admin123', 10);
+    admin.password = await bcrypt.hash(adminPassword, 10);
     await admin.save();
   }
   if ((await Banner.countDocuments()) === 0)
