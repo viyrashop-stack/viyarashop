@@ -2,7 +2,7 @@ services:
   - type: web
     name: veyra-api
     runtime: node
-    rootDir: server
+    rootDir: chai-and-thread/server
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /api/health
